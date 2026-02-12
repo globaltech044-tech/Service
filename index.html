@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PINGDWENDE SERVICE - Gestion Financière</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF6B35;
+            --primary-dark: #E55A2B;
+            --secondary: #004E89;
+            --accent: #FFD23F;
+            --success: #06D6A0;
+            --danger: #EF476F;
+            --dark: #1A1A2E;
+            --light: #F8F9FA;
+            --gray: #6C757D;
+            --bg-pattern: #F0F2F5;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+        
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--secondary) 0%, #003D6D 100%);
+            color: white;
+            padding: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            animation: slideDown 0.5s ease;
+        }
+        
+        @keyframes slideDown {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(0); }
+        }
+        
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--accent);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            color: var(--dark);
+            font-size: 1.5rem;
+            box-shadow: 0 4px 12px rgba(255,210,63,0.3);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .logo-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+        
+        .logo-upload {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+        
+        .stats-quick {
+            display: flex;
+            gap: 2rem;
+            font-family: 'Space Mono', monospace;
+        }
+        
+        .stat-quick {
+            text-align: center;
+        }
+        
+        .stat-quick-label {
+            font-size: 0.7rem;
+            opacity: 0.8;
+            text-transform: uppercase;
+        }
+        
+        .stat-quick-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-top: 0.2rem;
+        }
+        
+        /* Navigation */
+        .nav {
+            background: white;
+            padding: 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 92px;
+            z-index: 99;
+        }
+        
+        .nav-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .nav-btn {
+            padding: 1rem 1.5rem;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--gray);
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+        }
+        
+        .nav-btn:hover {
+            color: var(--primary);
+            background: rgba(255,107,53,0.05);
+        }
+        
+        .nav-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+            background: rgba(255,107,53,0.08);
+        }
+        
+        /* Main Content */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+        
+        .section {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .card-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .card-icon {
+            font-size: 1.5rem;
+        }
+        
+        .card-value {
+            font-size: 2.2rem;
+            font-weight: 800;
+            font-family: 'Space Mono', monospace;
+            margin-bottom: 0.5rem;
+        }
+        
+        .card-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        .card.success .card-value { color: var(--success); }
+        .card.danger .card-value { color: var(--danger); }
+        .card.primary .card-value { color: var(--primary); }
+        
+        /* Forms */
+        .form-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+        }
+        
+        .form-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+            font-size: 0.9rem;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid #E9ECEF;
+            border-radius: 10px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(255,107,53,0.1);
+        }
+        
+        .form-select {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid #E9ECEF;
+            border-radius: 10px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+        
+        .btn-chip {
+            padding: 0.75rem 1.25rem;
+            border: 2px solid var(--primary);
+            background: white;
+            border-radius: 25px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: var(--primary);
+        }
+        
+        .btn-chip:hover {
+            background: rgba(255,107,53,0.1);
+        }
+        
+        .btn-chip.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255,107,53,0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255,107,53,0.4);
+        }
+        
+        .btn-secondary {
+            background: var(--light);
+            color: var(--dark);
+        }
+        
+        /* Lists */
+        .list-item {
+            background: white;
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+            transition: all 0.3s;
+            border-left: 4px solid transparent;
+        }
+        
+        .list-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .list-item.success { border-left-color: var(--success); }
+        .list-item.danger { border-left-color: var(--danger); }
+        .list-item.primary { border-left-color: var(--primary); }
+        .list-item.warning { border-left-color: #FF9800; }
+        
+        .list-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 0.75rem;
+        }
+        
+        .list-item-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--dark);
+        }
+        
+        .list-item-amount {
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        .list-item-meta {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.85rem;
+            color: var(--gray);
+            flex-wrap: wrap;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 0.35rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .badge-success {
+            background: rgba(6,214,160,0.15);
+            color: var(--success);
+        }
+        
+        .badge-danger {
+            background: rgba(239,71,111,0.15);
+            color: var(--danger);
+        }
+        
+        .badge-warning {
+            background: rgba(255,152,0,0.15);
+            color: #FF9800;
+        }
+        
+        .badge-info {
+            background: rgba(0,78,137,0.15);
+            color: var(--secondary);
+        }
+        
+        .delete-btn {
+            background: var(--danger);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+        
+        .delete-btn:hover {
+            background: #D63D5F;
+            transform: scale(1.05);
+        }
+        
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--gray);
+        }
+        
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.3;
+        }
+        
+        .empty-state-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        
+        /* Fab button */
+        .fab {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            box-shadow: 0 6px 25px rgba(255,107,53,0.4);
+            transition: all 0.3s;
+            z-index: 50;
+        }
+        
+        .fab:hover {
+            transform: scale(1.1) rotate(90deg);
+            box-shadow: 0 8px 30px rgba(255,107,53,0.5);
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.4s ease;
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--gray);
+            transition: all 0.3s;
+            line-height: 1;
+        }
+        
+        .close-btn:hover {
+            color: var(--danger);
+            transform: rotate(90deg);
+        }
+        
+        .info-box {
+            background: rgba(255,107,53,0.1);
+            border-left: 4px solid var(--primary);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                padding: 1rem;
+            }
+            
+            .logo {
+                font-size: 1.3rem;
+            }
+            
+            .logo-icon {
+                width: 38px;
+                height: 38px;
+                font-size: 1.2rem;
+            }
+            
+            .stats-quick {
+                gap: 1rem;
+            }
+            
+            .stat-quick-value {
+                font-size: 1rem;
+            }
+            
+            .nav {
+                top: 78px;
+            }
+            
+            .nav-btn {
+                padding: 0.875rem 1rem;
+                font-size: 0.85rem;
+            }
+            
+            .container {
+                padding: 1rem;
+            }
+            
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .card-value {
+                font-size: 1.8rem;
+            }
+            
+            .fab {
+                bottom: 1rem;
+                right: 1rem;
+                width: 55px;
+                height: 55px;
+            }
+            
+            .row-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon" id="logoContainer" title="Cliquer pour changer le logo">
+                    <span id="logoText">P</span>
+                    <img id="logoImage" style="display: none;">
+                    <input type="file" class="logo-upload" id="logoUpload" accept="image/*">
+                </div>
+                <div>
+                    <div>PINGDWENDE SERVICE</div>
+                    <div style="font-size: 0.5rem; opacity: 0.8; font-weight: 400;">Gestion Pièces Auto & Moto</div>
+                </div>
+            </div>
+            <div class="stats-quick">
+                <div class="stat-quick">
+                    <div class="stat-quick-label">Ventes</div>
+                    <div class="stat-quick-value" id="headerSales">0 F</div>
+                </div>
+                <div class="stat-quick">
+                    <div class="stat-quick-label">Bénéfice</div>
+                    <div class="stat-quick-value" id="headerProfit">0 F</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-content">
+            <button class="nav-btn active" onclick="showSection('dashboard')">📊 Tableau de Bord</button>
+            <button class="nav-btn" onclick="showSection('sales')">💰 Ventes</button>
+            <button class="nav-btn" onclick="showSection('expenses')">🧾 Dépenses</button>
+            <button class="nav-btn" onclick="showSection('inventory')">📦 Inventaire</button>
+            <button class="nav-btn" onclick="showSection('stock')">📈 Suivi Stock</button>
+            <button class="nav-btn" onclick="showSection('reports')">📊 Rapports</button>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section active">
+            <div class="cards-grid">
+                <div class="card success">
+                    <div class="card-header">
+                        <span class="card-title">Ventes du mois</span>
+                        <span class="card-icon">💰</span>
+                    </div>
+                    <div class="card-value" id="monthlySales">0 F</div>
+                    <div class="card-label"><span id="salesCount">0</span> vente(s)</div>
+                </div>
+                
+                <div class="card danger">
+                    <div class="card-header">
+                        <span class="card-title">Coûts du mois</span>
+                        <span class="card-icon">💳</span>
+                    </div>
+                    <div class="card-value" id="monthlyCosts">0 F</div>
+                    <div class="card-label">Achats + Dépenses</div>
+                </div>
+                
+                <div class="card primary">
+                    <div class="card-header">
+                        <span class="card-title">Bénéfice Net</span>
+                        <span class="card-icon">📊</span>
+                    </div>
+                    <div class="card-value" id="monthlyProfit">0 F</div>
+                    <div class="card-label">Ce mois</div>
+                </div>
+            </div>
+
+            <div class="form-card">
+                <h3 class="form-title">💡 Formule de Calcul du Bénéfice</h3>
+                <div class="info-box">
+                    <strong>Bénéfice = Prix de Vente - Prix d'Achat - Dépenses</strong>
+                    <div style="margin-top: 0.5rem; font-size: 0.85rem;">
+                        Pour chaque vente, on soustrait le prix d'achat du stock et les dépenses associées
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-card">
+                <h3 class="form-title">Résumé Global</h3>
+                <div class="cards-grid">
+                    <div>
+                        <div style="font-size: 0.9rem; color: var(--gray); margin-bottom: 0.5rem;">Total des ventes</div>
+                        <div style="font-size: 1.8rem; font-weight: 700; color: var(--success);" id="totalSales">0 F</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.9rem; color: var(--gray); margin-bottom: 0.5rem;">Total coûts</div>
+                        <div style="font-size: 1.8rem; font-weight: 700; color: var(--danger);" id="totalCosts">0 F</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.9rem; color: var(--gray); margin-bottom: 0.5rem;">Bénéfice net total</div>
+                        <div style="font-size: 1.8rem; font-weight: 700; color: var(--primary);" id="totalProfit">0 F</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sales Section -->
+        <section id="sales" class="section">
+            <div class="form-card">
+                <h3 class="form-title">💰 Liste des Ventes</h3>
+                <div id="salesList"></div>
+            </div>
+        </section>
+
+        <!-- Expenses Section -->
+        <section id="expenses" class="section">
+            <div class="form-card">
+                <h3 class="form-title">🧾 Liste des Dépenses</h3>
+                <div id="expensesList"></div>
+            </div>
+        </section>
+
+        <!-- Inventory Section -->
+        <section id="inventory" class="section">
+            <div class="form-card">
+                <h3 class="form-title">📦 Inventaire</h3>
+                <div style="margin-bottom: 2rem;">
+                    <div style="font-size: 0.9rem; color: var(--gray); margin-bottom: 0.5rem;">Valeur totale de l'inventaire</div>
+                    <div style="font-size: 2.2rem; font-weight: 700; color: var(--primary);" id="inventoryValue">0 F</div>
+                </div>
+                <div id="inventoryList"></div>
+            </div>
+        </section>
+
+        <!-- Stock Tracking Section -->
+        <section id="stock" class="section">
+            <div class="form-card">
+                <h3 class="form-title">📈 Suivi des Mouvements de Stock</h3>
+                <div class="info-box">
+                    <strong>📌 Mouvements automatiques :</strong> Entrées lors d'ajout inventaire, Sorties lors de ventes
+                </div>
+                <div id="stockMovements"></div>
+            </div>
+        </section>
+
+        <!-- Reports Section -->
+        <section id="reports" class="section">
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-title">Ventes par catégorie</div>
+                    <div id="salesByCategory" style="margin-top: 1rem;"></div>
+                </div>
+                <div class="card">
+                    <div class="card-title">Dépenses par catégorie</div>
+                    <div id="expensesByCategory" style="margin-top: 1rem;"></div>
+                </div>
+            </div>
+            
+            <div class="form-card">
+                <h3 class="form-title">📊 Analyse de Rentabilité</h3>
+                <div id="profitAnalysis"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- FAB Button -->
+    <button class="fab" onclick="showAddModal()">+</button>
+
+    <!-- Add Modal -->
+    <div id="addModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">Ajouter</h3>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Type d'ajout</label>
+                <div class="btn-group">
+                    <button class="btn-chip active" onclick="setModalType('sale')">💰 Vente</button>
+                    <button class="btn-chip" onclick="setModalType('expense')">💳 Dépense</button>
+                    <button class="btn-chip" onclick="setModalType('inventory')">📦 Inventaire</button>
+                </div>
+            </div>
+
+            <div id="saleForm">
+                <div class="form-group">
+                    <label class="form-label">Sélectionner l'article du stock *</label>
+                    <select class="form-select" id="saleInventoryItem" onchange="updateSaleFromInventory()">
+                        <option value="">Sélectionner...</option>
+                    </select>
+                </div>
+                
+                <div class="row-2">
+                    <div class="form-group">
+                        <label class="form-label">Prix d'achat (F CFA)</label>
+                        <input type="number" class="form-input" id="salePurchasePrice" readonly placeholder="0">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Prix de vente (F CFA) *</label>
+                        <input type="number" class="form-input" id="saleSalePrice" placeholder="0" oninput="calculateSaleProfit()">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Quantité vendue *</label>
+                    <input type="number" class="form-input" id="saleQuantity" placeholder="1" value="1" oninput="calculateSaleProfit()">
+                </div>
+                
+                <div class="info-box" id="saleProfitPreview">
+                    <strong>Bénéfice estimé :</strong> <span id="estimatedProfit">0 F CFA</span>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Client</label>
+                    <input type="text" class="form-input" id="saleCustomer" placeholder="Nom du client (optionnel)">
+                </div>
+                
+                <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" onclick="addSale()">
+                    Enregistrer la vente
+                </button>
+            </div>
+
+            <div id="expenseForm" style="display: none;">
+                <div class="form-group">
+                    <label class="form-label">Description *</label>
+                    <input type="text" class="form-input" id="expenseDesc" placeholder="Description de la dépense">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Catégorie *</label>
+                    <select class="form-select" id="expenseCategory">
+                        <option value="">Sélectionner...</option>
+                        <option value="Loyer">Loyer</option>
+                        <option value="Électricité">Électricité/Eau</option>
+                        <option value="Salaires">Salaires</option>
+                        <option value="Transport">Transport/Livraison</option>
+                        <option value="Maintenance">Maintenance</option>
+                        <option value="Marketing">Marketing</option>
+                        <option value="Assurance">Assurance</option>
+                        <option value="Autre">Autre</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Montant (F CFA) *</label>
+                    <input type="number" class="form-input" id="expenseAmount" placeholder="0">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Fournisseur</label>
+                    <input type="text" class="form-input" id="expenseSupplier" placeholder="Nom du fournisseur (optionnel)">
+                </div>
+                
+                <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" onclick="addExpense()">
+                    Enregistrer la dépense
+                </button>
+            </div>
+
+            <div id="inventoryForm" style="display: none;">
+                <div class="form-group">
+                    <label class="form-label">Nom de l'article *</label>
+                    <input type="text" class="form-input" id="invName" placeholder="Ex: Plaquettes de frein">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Type *</label>
+                    <select class="form-select" id="invType">
+                        <option value="">Sélectionner...</option>
+                        <option value="Pièce auto">Pièce auto</option>
+                        <option value="Pièce moto">Pièce moto</option>
+                        <option value="Peinture">Peinture</option>
+                        <option value="Accessoire">Accessoire</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Quantité achetée *</label>
+                    <input type="number" class="form-input" id="invQuantity" placeholder="0">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Prix d'achat unitaire (F CFA) *</label>
+                    <input type="number" class="form-input" id="invPurchasePrice" placeholder="0">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Prix de vente suggéré (F CFA)</label>
+                    <input type="number" class="form-input" id="invSuggestedPrice" placeholder="0">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Référence</label>
+                    <input type="text" class="form-input" id="invRef" placeholder="Code/Référence (optionnel)">
+                </div>
+                
+                <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" onclick="addInventoryItem()">
+                    Ajouter à l'inventaire
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data storage
+        let data = {
+            sales: [],
+            expenses: [],
+            inventory: [],
+            stockMovements: [],
+            logo: null
+        };
+
+        // Load data from localStorage
+        function loadData() {
+            const saved = localStorage.getItem('pingdwende_data');
+            if (saved) {
+                data = JSON.parse(saved);
+                
+                // Load logo
+                if (data.logo) {
+                    document.getElementById('logoImage').src = data.logo;
+                    document.getElementById('logoImage').style.display = 'block';
+                    document.getElementById('logoText').style.display = 'none';
+                }
+            }
+            updateDashboard();
+            renderSales();
+            renderExpenses();
+            renderInventory();
+            renderStockMovements();
+            renderReports();
+            updateInventorySelect();
+        }
+
+        // Save data to localStorage
+        function saveData() {
+            localStorage.setItem('pingdwende_data', JSON.stringify(data));
+        }
+
+        // Logo upload
+        document.getElementById('logoUpload').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    data.logo = event.target.result;
+                    document.getElementById('logoImage').src = data.logo;
+                    document.getElementById('logoImage').style.display = 'block';
+                    document.getElementById('logoText').style.display = 'none';
+                    saveData();
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Format currency (F CFA)
+        function formatCurrency(amount) {
+            return Math.round(parseFloat(amount || 0)).toLocaleString('fr-FR') + ' F';
+        }
+
+        // Format date
+        function formatDate(dateStr) {
+            const date = new Date(dateStr);
+            return date.toLocaleDateString('fr-FR', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        // Navigation
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            
+            document.getElementById(sectionId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Modal management
+        let currentModalType = 'sale';
+
+        function showAddModal() {
+            document.getElementById('addModal').classList.add('active');
+            setModalType('sale');
+        }
+
+        function closeModal() {
+            document.getElementById('addModal').classList.remove('active');
+            clearForms();
+        }
+
+        function setModalType(type) {
+            currentModalType = type;
+            
+            document.querySelectorAll('#addModal .btn-chip').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            document.getElementById('saleForm').style.display = 'none';
+            document.getElementById('expenseForm').style.display = 'none';
+            document.getElementById('inventoryForm').style.display = 'none';
+            
+            if (type === 'sale') {
+                document.getElementById('modalTitle').textContent = 'Nouvelle Vente';
+                document.getElementById('saleForm').style.display = 'block';
+                updateInventorySelect();
+            } else if (type === 'expense') {
+                document.getElementById('modalTitle').textContent = 'Nouvelle Dépense';
+                document.getElementById('expenseForm').style.display = 'block';
+            } else if (type === 'inventory') {
+                document.getElementById('modalTitle').textContent = 'Ajouter Article';
+                document.getElementById('inventoryForm').style.display = 'block';
+            }
+        }
+
+        function clearForms() {
+            document.getElementById('saleInventoryItem').value = '';
+            document.getElementById('salePurchasePrice').value = '';
+            document.getElementById('saleSalePrice').value = '';
+            document.getElementById('saleQuantity').value = '1';
+            document.getElementById('saleCustomer').value = '';
+            
+            document.getElementById('expenseDesc').value = '';
+            document.getElementById('expenseCategory').value = '';
+            document.getElementById('expenseAmount').value = '';
+            document.getElementById('expenseSupplier').value = '';
+            
+            document.getElementById('invName').value = '';
+            document.getElementById('invType').value = '';
+            document.getElementById('invQuantity').value = '';
+            document.getElementById('invPurchasePrice').value = '';
+            document.getElementById('invSuggestedPrice').value = '';
+            document.getElementById('invRef').value = '';
+        }
+
+        // Update inventory select for sales
+        function updateInventorySelect() {
+            const select = document.getElementById('saleInventoryItem');
+            select.innerHTML = '<option value="">Sélectionner...</option>';
+            
+            data.inventory.forEach(item => {
+                if (item.quantity > 0) {
+                    const option = document.createElement('option');
+                    option.value = item.id;
+                    option.textContent = `${item.name} (${item.quantity} disponible - ${formatCurrency(item.purchasePrice)})`;
+                    select.appendChild(option);
+                }
+            });
+        }
+
+        // Update sale form when inventory item selected
+        function updateSaleFromInventory() {
+            const itemId = document.getElementById('saleInventoryItem').value;
+            if (!itemId) {
+                document.getElementById('salePurchasePrice').value = '';
+                document.getElementById('saleSalePrice').value = '';
+                return;
+            }
+            
+            const item = data.inventory.find(i => i.id == itemId);
+            if (item) {
+                document.getElementById('salePurchasePrice').value = item.purchasePrice;
+                document.getElementById('saleSalePrice').value = item.suggestedPrice || '';
+                calculateSaleProfit();
+            }
+        }
+
+        // Calculate sale profit
+        function calculateSaleProfit() {
+            const purchasePrice = parseFloat(document.getElementById('salePurchasePrice').value || 0);
+            const salePrice = parseFloat(document.getElementById('saleSalePrice').value || 0);
+            const quantity = parseInt(document.getElementById('saleQuantity').value || 1);
+            
+            const profit = (salePrice - purchasePrice) * quantity;
+            document.getElementById('estimatedProfit').textContent = formatCurrency(profit);
+        }
+
+        // Add sale
+        function addSale() {
+            const itemId = document.getElementById('saleInventoryItem').value;
+            const salePrice = parseFloat(document.getElementById('saleSalePrice').value);
+            const quantity = parseInt(document.getElementById('saleQuantity').value || 1);
+            const customer = document.getElementById('saleCustomer').value || 'Anonyme';
+            
+            if (!itemId) {
+                alert('Veuillez sélectionner un article du stock');
+                return;
+            }
+            if (!salePrice || salePrice <= 0) {
+                alert('Veuillez saisir un prix de vente valide');
+                return;
+            }
+            
+            const item = data.inventory.find(i => i.id == itemId);
+            if (!item) {
+                alert('Article non trouvé');
+                return;
+            }
+            
+            if (item.quantity < quantity) {
+                alert(`Stock insuffisant ! Disponible : ${item.quantity}`);
+                return;
+            }
+            
+            const purchasePrice = item.purchasePrice;
+            const profit = (salePrice - purchasePrice) * quantity;
+            
+            // Add sale
+            data.sales.push({
+                id: Date.now(),
+                itemId: item.id,
+                itemName: item.name,
+                category: item.type,
+                purchasePrice,
+                salePrice,
+                quantity,
+                profit,
+                customer,
+                date: new Date().toISOString()
+            });
+            
+            // Update inventory
+            item.quantity -= quantity;
+            
+            // Add stock movement
+            data.stockMovements.push({
+                id: Date.now(),
+                itemName: item.name,
+                type: 'sortie',
+                quantity: -quantity,
+                reason: `Vente à ${customer}`,
+                date: new Date().toISOString()
+            });
+            
+            saveData();
+            loadData();
+            closeModal();
+        }
+
+        // Add expense
+        function addExpense() {
+            const desc = document.getElementById('expenseDesc').value;
+            const category = document.getElementById('expenseCategory').value;
+            const amount = parseFloat(document.getElementById('expenseAmount').value);
+            const supplier = document.getElementById('expenseSupplier').value || 'N/A';
+            
+            if (!desc || !category || !amount || amount <= 0) {
+                alert('Veuillez remplir tous les champs obligatoires');
+                return;
+            }
+            
+            data.expenses.push({
+                id: Date.now(),
+                description: desc,
+                category,
+                amount,
+                supplier,
+                date: new Date().toISOString()
+            });
+            
+            saveData();
+            loadData();
+            closeModal();
+        }
+
+        // Add inventory item
+        function addInventoryItem() {
+            const name = document.getElementById('invName').value;
+            const type = document.getElementById('invType').value;
+            const quantity = parseInt(document.getElementById('invQuantity').value);
+            const purchasePrice = parseFloat(document.getElementById('invPurchasePrice').value);
+            const suggestedPrice = parseFloat(document.getElementById('invSuggestedPrice').value) || purchasePrice * 1.3;
+            const ref = document.getElementById('invRef').value || 'N/A';
+            
+            if (!name || !type || !quantity || quantity < 0 || !purchasePrice || purchasePrice <= 0) {
+                alert('Veuillez remplir tous les champs obligatoires');
+                return;
+            }
+            
+            const newItem = {
+                id: Date.now(),
+                name,
+                type,
+                quantity,
+                purchasePrice,
+                suggestedPrice,
+                reference: ref,
+                date: new Date().toISOString()
+            };
+            
+            data.inventory.push(newItem);
+            
+            // Add stock movement
+            data.stockMovements.push({
+                id: Date.now(),
+                itemName: name,
+                type: 'entrée',
+                quantity: quantity,
+                reason: 'Ajout inventaire',
+                date: new Date().toISOString()
+            });
+            
+            saveData();
+            loadData();
+            closeModal();
+        }
+
+        // Delete functions
+        function deleteSale(id) {
+            if (confirm('Supprimer cette vente ? Le stock ne sera PAS restauré.')) {
+                data.sales = data.sales.filter(s => s.id !== id);
+                saveData();
+                loadData();
+            }
+        }
+
+        function deleteExpense(id) {
+            if (confirm('Supprimer cette dépense ?')) {
+                data.expenses = data.expenses.filter(e => e.id !== id);
+                saveData();
+                loadData();
+            }
+        }
+
+        function deleteInventoryItem(id) {
+            if (confirm('Supprimer cet article ?')) {
+                data.inventory = data.inventory.filter(i => i.id !== id);
+                saveData();
+                loadData();
+            }
+        }
+
+        // Update dashboard
+        function updateDashboard() {
+            // Calculate totals
+            const totalSalesRevenue = data.sales.reduce((sum, s) => sum + (s.salePrice * s.quantity), 0);
+            const totalPurchaseCosts = data.sales.reduce((sum, s) => sum + (s.purchasePrice * s.quantity), 0);
+            const totalExpenses = data.expenses.reduce((sum, e) => sum + e.amount, 0);
+            const totalProfit = totalSalesRevenue - totalPurchaseCosts - totalExpenses;
+            
+            // Monthly stats
+            const now = new Date();
+            const currentMonth = now.getMonth();
+            const currentYear = now.getFullYear();
+            
+            const monthlySalesRevenue = data.sales.filter(s => {
+                const d = new Date(s.date);
+                return d.getMonth() === currentMonth && d.getFullYear() === currentYear;
+            }).reduce((sum, s) => sum + (s.salePrice * s.quantity), 0);
+            
+            const monthlyPurchaseCosts = data.sales.filter(s => {
+                const d = new Date(s.date);
+                return d.getMonth() === currentMonth && d.getFullYear() === currentYear;
+            }).reduce((sum, s) => sum + (s.purchasePrice * s.quantity), 0);
+            
+            const monthlyExpenses = data.expenses.filter(e => {
+                const d = new Date(e.date);
+                return d.getMonth() === currentMonth && d.getFullYear() === currentYear;
+            }).reduce((sum, e) => sum + e.amount, 0);
+            
+            const monthlyCosts = monthlyPurchaseCosts + monthlyExpenses;
+            const monthlyProfit = monthlySalesRevenue - monthlyCosts;
+            
+            // Update UI
+            document.getElementById('headerSales').textContent = formatCurrency(totalSalesRevenue);
+            document.getElementById('headerProfit').textContent = formatCurrency(totalProfit);
+            
+            document.getElementById('monthlySales').textContent = formatCurrency(monthlySalesRevenue);
+            document.getElementById('monthlyCosts').textContent = formatCurrency(monthlyCosts);
+            document.getElementById('monthlyProfit').textContent = formatCurrency(monthlyProfit);
+            
+            document.getElementById('salesCount').textContent = data.sales.filter(s => {
+                const d = new Date(s.date);
+                return d.getMonth() === currentMonth && d.getFullYear() === currentYear;
+            }).length;
+            
+            document.getElementById('totalSales').textContent = formatCurrency(totalSalesRevenue);
+            document.getElementById('totalCosts').textContent = formatCurrency(totalPurchaseCosts + totalExpenses);
+            document.getElementById('totalProfit').textContent = formatCurrency(totalProfit);
+        }
+
+        // Render sales
+        function renderSales() {
+            const list = document.getElementById('salesList');
+            
+            if (data.sales.length === 0) {
+                list.innerHTML = '<div class="empty-state"><div class="empty-state-icon">💰</div><div class="empty-state-text">Aucune vente enregistrée</div></div>';
+                return;
+            }
+            
+            const sorted = [...data.sales].sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            list.innerHTML = sorted.map(sale => `
+                <div class="list-item ${sale.profit >= 0 ? 'success' : 'danger'}">
+                    <div class="list-item-header">
+                        <div>
+                            <div class="list-item-title">${sale.itemName}</div>
+                            <div class="list-item-meta">
+                                <span>📅 ${formatDate(sale.date)}</span>
+                                <span>👤 ${sale.customer}</span>
+                                <span class="badge badge-info">Qté: ${sale.quantity}</span>
+                            </div>
+                            <div style="margin-top: 0.5rem; font-size: 0.9rem;">
+                                <div>Achat: ${formatCurrency(sale.purchasePrice)} | Vente: ${formatCurrency(sale.salePrice)}</div>
+                                <div style="color: ${sale.profit >= 0 ? 'var(--success)' : 'var(--danger)'}; font-weight: 700;">
+                                    Bénéfice: ${formatCurrency(sale.profit)}
+                                </div>
+                            </div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div class="list-item-amount" style="color: var(--success);">${formatCurrency(sale.salePrice * sale.quantity)}</div>
+                            <button class="delete-btn" onclick="deleteSale(${sale.id})">Supprimer</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Render expenses
+        function renderExpenses() {
+            const list = document.getElementById('expensesList');
+            
+            if (data.expenses.length === 0) {
+                list.innerHTML = '<div class="empty-state"><div class="empty-state-icon">💳</div><div class="empty-state-text">Aucune dépense enregistrée</div></div>';
+                return;
+            }
+            
+            const sorted = [...data.expenses].sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            list.innerHTML = sorted.map(expense => `
+                <div class="list-item danger">
+                    <div class="list-item-header">
+                        <div>
+                            <div class="list-item-title">${expense.description}</div>
+                            <div class="list-item-meta">
+                                <span>📅 ${formatDate(expense.date)}</span>
+                                <span>🏢 ${expense.supplier}</span>
+                                <span class="badge badge-danger">${expense.category}</span>
+                            </div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div class="list-item-amount" style="color: var(--danger);">${formatCurrency(expense.amount)}</div>
+                            <button class="delete-btn" onclick="deleteExpense(${expense.id})">Supprimer</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Render inventory
+        function renderInventory() {
+            const list = document.getElementById('inventoryList');
+            const totalValue = data.inventory.reduce((sum, item) => sum + (item.quantity * item.purchasePrice), 0);
+            
+            document.getElementById('inventoryValue').textContent = formatCurrency(totalValue);
+            
+            if (data.inventory.length === 0) {
+                list.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📦</div><div class="empty-state-text">Aucun article dans l\'inventaire</div></div>';
+                return;
+            }
+            
+            list.innerHTML = data.inventory.map(item => {
+                const status = item.quantity === 0 ? 'Rupture' : item.quantity <= 5 ? 'Stock bas' : 'En stock';
+                const badgeClass = item.quantity === 0 ? 'badge-danger' : item.quantity <= 5 ? 'badge-warning' : 'badge-success';
+                
+                return `
+                    <div class="list-item ${item.quantity === 0 ? 'danger' : item.quantity <= 5 ? 'warning' : 'primary'}">
+                        <div class="list-item-header">
+                            <div>
+                                <div class="list-item-title">${item.name}</div>
+                                <div class="list-item-meta">
+                                    <span>🔖 ${item.reference}</span>
+                                    <span class="badge ${badgeClass}">${status}</span>
+                                    <span class="badge badge-info">${item.type}</span>
+                                </div>
+                                <div style="margin-top: 0.5rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+                                    <span style="font-weight: 600;">Qté: ${item.quantity}</span>
+                                    <span>Achat: ${formatCurrency(item.purchasePrice)}</span>
+                                    <span>Vente: ${formatCurrency(item.suggestedPrice)}</span>
+                                    <span style="color: var(--primary); font-weight: 600;">Valeur: ${formatCurrency(item.quantity * item.purchasePrice)}</span>
+                                </div>
+                            </div>
+                            <button class="delete-btn" onclick="deleteInventoryItem(${item.id})">Supprimer</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Render stock movements
+        function renderStockMovements() {
+            const list = document.getElementById('stockMovements');
+            
+            if (data.stockMovements.length === 0) {
+                list.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📈</div><div class="empty-state-text">Aucun mouvement de stock</div></div>';
+                return;
+            }
+            
+            const sorted = [...data.stockMovements].sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            list.innerHTML = sorted.map(movement => `
+                <div class="list-item ${movement.type === 'entrée' ? 'success' : 'danger'}">
+                    <div class="list-item-header">
+                        <div>
+                            <div class="list-item-title">${movement.itemName}</div>
+                            <div class="list-item-meta">
+                                <span>📅 ${formatDate(movement.date)}</span>
+                                <span class="badge ${movement.type === 'entrée' ? 'badge-success' : 'badge-danger'}">
+                                    ${movement.type === 'entrée' ? '➕ Entrée' : '➖ Sortie'}
+                                </span>
+                                <span>${movement.reason}</span>
+                            </div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div class="list-item-amount" style="color: ${movement.type === 'entrée' ? 'var(--success)' : 'var(--danger)'};">
+                                ${movement.quantity > 0 ? '+' : ''}${movement.quantity}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Render reports
+        function renderReports() {
+            // Sales by category
+            const salesByCategory = {};
+            data.sales.forEach(sale => {
+                salesByCategory[sale.category] = (salesByCategory[sale.category] || 0) + (sale.salePrice * sale.quantity);
+            });
+            
+            const salesCatHtml = Object.entries(salesByCategory).length > 0
+                ? Object.entries(salesByCategory).map(([cat, amount]) => `
+                    <div style="display: flex; justify-content: space-between; padding: 0.75rem 0; border-bottom: 1px solid #f0f0f0;">
+                        <span>${cat}</span>
+                        <strong style="color: var(--success);">${formatCurrency(amount)}</strong>
+                    </div>
+                `).join('')
+                : '<div class="empty-state-text" style="padding: 2rem;">Aucune donnée</div>';
+            
+            document.getElementById('salesByCategory').innerHTML = salesCatHtml;
+            
+            // Expenses by category
+            const expensesByCategory = {};
+            data.expenses.forEach(expense => {
+                expensesByCategory[expense.category] = (expensesByCategory[expense.category] || 0) + expense.amount;
+            });
+            
+            const expCatHtml = Object.entries(expensesByCategory).length > 0
+                ? Object.entries(expensesByCategory).map(([cat, amount]) => `
+                    <div style="display: flex; justify-content: space-between; padding: 0.75rem 0; border-bottom: 1px solid #f0f0f0;">
+                        <span>${cat}</span>
+                        <strong style="color: var(--danger);">${formatCurrency(amount)}</strong>
+                    </div>
+                `).join('')
+                : '<div class="empty-state-text" style="padding: 2rem;">Aucune donnée</div>';
+            
+            document.getElementById('expensesByCategory').innerHTML = expCatHtml;
+            
+            // Profit analysis
+            const profitAnalysis = data.sales.map(sale => ({
+                name: sale.itemName,
+                profit: sale.profit,
+                profitMargin: ((sale.salePrice - sale.purchasePrice) / sale.purchasePrice * 100).toFixed(1)
+            }));
+            
+            const avgProfitMargin = profitAnalysis.length > 0
+                ? (profitAnalysis.reduce((sum, s) => sum + parseFloat(s.profitMargin), 0) / profitAnalysis.length).toFixed(1)
+                : 0;
+            
+            const profitHtml = profitAnalysis.length > 0
+                ? `
+                    <div style="margin-bottom: 1.5rem; padding: 1rem; background: rgba(255,107,53,0.1); border-radius: 10px;">
+                        <strong>Marge bénéficiaire moyenne :</strong> ${avgProfitMargin}%
+                    </div>
+                    ${profitAnalysis.slice(0, 10).map(item => `
+                        <div style="display: flex; justify-content: space-between; padding: 0.75rem 0; border-bottom: 1px solid #f0f0f0;">
+                            <span>${item.name}</span>
+                            <div>
+                                <strong style="color: ${item.profit >= 0 ? 'var(--success)' : 'var(--danger)'}; margin-right: 1rem;">
+                                    ${formatCurrency(item.profit)}
+                                </strong>
+                                <span class="badge badge-info">${item.profitMargin}%</span>
+                            </div>
+                        </div>
+                    `).join('')}
+                `
+                : '<div class="empty-state-text" style="padding: 2rem;">Aucune donnée</div>';
+            
+            document.getElementById('profitAnalysis').innerHTML = profitHtml;
+        }
+
+        // Close modal on outside click
+        document.getElementById('addModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Initialize
+        loadData();
+    </script>
+</body>
+</html>
